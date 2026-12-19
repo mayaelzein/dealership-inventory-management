@@ -13,18 +13,24 @@ Inspired by my experience working at ZAG Motors.
 - ORM: Entity Framework Core
 - Frontend: React (planned)
 
-## Current Features
+## Features
 
-- REST API for retrieving vehicle inventory
+- RESTful API supporting vehicle CRUD operations
 - SQL Server integration using Entity Framework Core
-- Database migrations and unique VIN enforcement
-- Vehicle purchase and asking price tracking
+- Input validation using Data Transfer Objects (DTOs)
+- Duplicate VIN prevention and database constraints
+- Asynchronous database operations
+- HTTP request examples for endpoint testing
 
 ## API Endpoints
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
 | GET | /api/vehicles | Retrieve all vehicles |
+| GET | /api/vehicles/{id} | Retrieve a vehicle by ID |
+| POST | /api/vehicles | Add a new vehicle |
+| PUT | /api/vehicles/{id} | Update an existing vehicle |
+| DELETE | /api/vehicles/{id} | Delete a vehicle |
 
 ## Development Roadmap
 
