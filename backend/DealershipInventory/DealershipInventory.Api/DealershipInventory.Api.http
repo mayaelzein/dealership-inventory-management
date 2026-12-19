@@ -1,6 +1,82 @@
-@DealershipInventory.Api_HostAddress = http://localhost:5038
+@baseUrl = http://localhost:5038
 
-GET {{DealershipInventory.Api_HostAddress}}/weatherforecast/
+### Get all vehicles
+GET {{baseUrl}}/api/vehicles
 Accept: application/json
 
-###
+### Get vehicle by ID
+GET {{baseUrl}}/api/vehicles/1
+Accept: application/json
+
+### Get nonexistent vehicle
+GET {{baseUrl}}/api/vehicles/999
+Accept: application/json
+
+### Create a new vehicle
+POST {{baseUrl}}/api/vehicles
+Content-Type: application/json
+
+{
+    "make": "Mercedes-Benz",
+    "model": "C300",
+    "year": 2023,
+    "vin": "W1KAF4HB3PR123456",
+    "mileage": 21500,
+    "purchasePrice": 31500.00,
+    "askingPrice": 37995.00
+}
+
+### Test invalid vehicle data
+POST {{baseUrl}}/api/vehicles
+Content-Type: application/json
+
+{
+    "make": "",
+    "model": "C300",
+    "year": 2023,
+    "vin": "12345",
+    "mileage": -500,
+    "purchasePrice": 31500,
+    "askingPrice": 37995
+}
+
+### Update an existing vehicle
+PUT {{baseUrl}}/api/vehicles/6
+Content-Type: application/json
+
+{
+    "make": "Mercedes-Benz",
+    "model": "C300",
+    "year": 2023,
+    "vin": "W1KAF4HB3PR123456",
+    "mileage": 21500,
+    "purchasePrice": 31500.00,
+    "askingPrice": 35995.00
+}
+
+### Verify updated vehicle
+GET {{baseUrl}}/api/vehicles/6
+Accept: application/json
+
+### Create temporary vehicle for deletion testing
+POST {{baseUrl}}/api/vehicles
+Content-Type: application/json
+
+{
+    "make": "Ford",
+    "model": "Mustang",
+    "year": 2022,
+    "vin": "1FA6P8TH5N5109876",
+    "mileage": 28000,
+    "purchasePrice": 24000,
+    "askingPrice": 28995
+}
+
+### Delete temporary vehicle
+DELETE {{baseUrl}}/api/vehicles/7
+
+### Verify vehicle was deleted
+GET {{baseUrl}}/api/vehicles/7
+
+### Attempt to delete nonexistent vehicle
+DELETE {{baseUrl}}/api/vehicles/999
